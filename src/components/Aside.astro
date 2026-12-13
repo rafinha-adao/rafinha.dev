@@ -1,0 +1,62 @@
+---
+import { COPY, monthLabel, type Locale } from '@/config/i18n';
+import type { Profile } from '@/lib/profile';
+
+interface Props {
+  locale: Locale;
+  stack: Profile['stack'];
+  education: Profile['education'];
+  languages: Profile['languages'];
+}
+
+const { locale, stack, education, languages } = Astro.props;
+const range = (start: string, end: string) => `${monthLabel(locale, start)} → ${monthLabel(locale, end)}`;
+---
+
+<aside aria-label={COPY[locale].asideLabel} class="cv-aside flex flex-col gap-12 [grid-area:aside] print:gap-0">
+  <section aria-labelledby="stack-titulo">
+    <h2 id="stack-titulo" class="section-title">{stack.title}</h2>
+    {
+      stack.groups.map((group) => (
+        <div class="cv-group [&+&]:mt-5">
+          <p class="cv-label m-0 mb-1 font-mono text-[12.5px] text-muted">{group.label}</p>
+          <p class="cv-items m-0 text-[15px] leading-relaxed">
+            {[...group.main.map((item) => ({ item, main: true })), ...group.more.map((item) => ({ item, main: false }))].map(({ item, main }, i) => (
+              <>
+                {i > 0 && <span class="text-muted"> · </span>}
+                {main ? <strong class="font-semibold">{item}</strong> : item}
+              </>
+            ))}
+          </p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="formacao-titulo">
+    <h2 id="formacao-titulo" class="section-title">{education.title}</h2>
+    {
+      education.items.map((item) => (
+        <div class="cv-edu [&+&]:mt-5">
+          <p class="m-0 font-semibold leading-snug">{item.course}</p>
+          <p class="cv-edu-school m-0 text-[15px] text-muted">{item.school}</p>
+          <p class="cv-when m-0 font-mono text-[12.5px] text-muted">{range(item.start, item.end)}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="idiomas-titulo">
+    <h2 id="idiomas-titulo" class="section-title">{languages.title}</h2>
+    <dl class="m-0">
+      {
+        languages.items.map((item) => (
+          <div class="cv-lang flex items-baseline justify-between gap-4 [&+&]:mt-2.5">
+            <dt class="font-semibold">{item.name}</dt>
+            <dd class="cv-level m-0 font-mono text-[12.5px] text-muted">{item.level}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</aside>

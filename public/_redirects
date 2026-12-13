@@ -1,0 +1,8 @@
+/noshorts                                https://noshorts.app/   301
+/index.php                               /                       301
+/index.php/*                             /:splat                 301
+/home                                    /                       301
+/pt                                      /                       301
+/assets/pdf/RAFAEL_DE_OLIVEIRA_ADAO.pdf  /curriculo.pdf          301
+/og.png                                  /og/pt.png              301
+/resume.pdf                              /en/resume.pdf          301

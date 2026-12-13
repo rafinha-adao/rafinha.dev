@@ -1,0 +1,13 @@
+---
+import { LOGO_PATH, LOGO_VIEWBOX } from '@/lib/logo';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg viewBox={LOGO_VIEWBOX} shape-rendering="crispEdges" aria-hidden="true" focusable="false" class={className}>
+  <path fill="currentColor" d={LOGO_PATH}></path>
+</svg>

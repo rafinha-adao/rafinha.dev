@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COPY, LOCALES, LOCALE_CODES } from '@/config/i18n';
+
+const { notFound } = COPY.pt;
+---
+
+<BaseLayout locale="pt" title={notFound.title} description={notFound.description} path="/404" noindex sections={false}>
+  <section class="container-page flex flex-1 flex-col items-start justify-center gap-6 py-24">
+    <p class="m-0 font-mono text-sm text-muted" aria-hidden="true">rafaeladao@dev ~ % <b class="text-ink">open ???</b></p>
+    <h1 class="m-0 font-display text-[clamp(36px,6vw,64px)] leading-none font-bold tracking-[-0.03em]">{notFound.heading}</h1>
+    <p class="m-0 max-w-[52ch] text-lg text-muted">{notFound.text}</p>
+    <a href="/" class="btn btn-solid">{notFound.button}</a>
+    <div class="mt-6 border-t border-line pt-6">
+      <h2 class="m-0 font-mono text-[12.5px] font-normal text-muted">{notFound.others}</h2>
+      <ul class="m-0 mt-3 flex list-none flex-col gap-2 p-0">
+        {
+          LOCALE_CODES.filter((code) => code !== 'pt').map((code) => (
+            <li lang={LOCALES[code].lang}>
+              <span class="font-semibold">{COPY[code].notFound.heading}.</span>{' '}
+              <a href={LOCALES[code].path} hreflang={LOCALES[code].lang} class="link">
+                {COPY[code].notFound.button}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

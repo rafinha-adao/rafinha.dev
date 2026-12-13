@@ -1,0 +1,36 @@
+---
+import { COPY, LOCALES, LOCALE_CODES, type Locale } from '@/config/i18n';
+
+interface Props {
+  locale: Locale;
+  tone?: 'light' | 'dark';
+}
+
+const { locale, tone = 'light' } = Astro.props;
+---
+
+<nav aria-label={COPY[locale].language}>
+  <ul class:list={['m-0 flex list-none rounded-lg border p-0 font-mono text-[13px]', tone === 'dark' ? 'border-dark-line' : 'border-line']}>
+    {
+      LOCALE_CODES.map((code) => (
+        <li>
+          <a
+            href={LOCALES[code].path}
+            hreflang={LOCALES[code].lang}
+            lang={LOCALES[code].lang}
+            aria-current={code === locale ? 'page' : undefined}
+            class:list={[
+              'flex min-h-8 min-w-10 items-center justify-center rounded-[7px] px-2.5 font-medium transition-colors',
+              tone === 'dark'
+                ? 'text-dark-muted hover:text-white aria-[current=page]:bg-white aria-[current=page]:text-ink'
+                : 'text-muted hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-white',
+            ]}
+          >
+            <span aria-hidden="true">{LOCALES[code].short}</span>
+            <span class="sr-only">{LOCALES[code].name}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

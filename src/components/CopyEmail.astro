@@ -1,0 +1,26 @@
+---
+import Icon from '@/components/Icon.astro';
+import { COPY, type Locale } from '@/config/i18n';
+import { SITE } from '@/config/site';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const copy = COPY[locale].email;
+---
+
+<button
+  type="button"
+  hidden
+  data-copy={SITE.email}
+  data-copied={copy.copied}
+  aria-label={copy.copy}
+  title={copy.copy}
+  class:list={['inline-flex size-9 items-center justify-center rounded-md border border-current/25 transition-colors hover:border-current', className]}
+>
+  <Icon name="copy" size={16} class="[[data-done]_&]:hidden" />
+  <Icon name="check" size={16} class="hidden [[data-done]_&]:block" />
+</button>

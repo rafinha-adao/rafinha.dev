@@ -1,0 +1,57 @@
+---
+import CopyEmail from '@/components/CopyEmail.astro';
+import ExternalLink from '@/components/ExternalLink.astro';
+import Icon from '@/components/Icon.astro';
+import { COPY, LOCALES, type Locale } from '@/config/i18n';
+import { SECTION_IDS } from '@/config/sections';
+import { SITE, mailtoUrl, whatsappUrl } from '@/config/site';
+import type { Profile } from '@/lib/profile';
+
+interface Props {
+  locale: Locale;
+  contact: Profile['contact'];
+}
+
+const { locale, contact } = Astro.props;
+const copy = COPY[locale];
+const cv = LOCALES[locale].cv;
+const id = SECTION_IDS[locale].contact;
+const social = [
+  { href: SITE.social.linkedin, icon: 'linkedin', label: 'LinkedIn' },
+  { href: SITE.social.github, icon: 'github', label: 'GitHub' },
+  { href: whatsappUrl(copy.whatsapp.message), icon: 'whatsapp', label: copy.whatsapp.label },
+] as const;
+---
+
+<section id={id} aria-labelledby={`${id}-titulo`} class="on-dark print:hidden" data-contact>
+  <div class="container-page flex flex-col items-center gap-6 py-24 text-center sm:py-32">
+    <h2 id={`${id}-titulo`} class="m-0 font-display text-[clamp(40px,7vw,80px)] leading-none font-bold tracking-[-0.035em]">{contact.title}</h2>
+    <p class="m-0 max-w-[46ch] text-lg text-dark-muted">{contact.text}</p>
+    <div class="mt-2 flex w-full flex-wrap justify-center gap-3 max-[479px]:*:w-full">
+      <a href={mailtoUrl(copy.email.subject)} class="btn btn-light">
+        <Icon name="mail" />
+        {copy.email.send}
+      </a>
+      <a href={cv.path} download={cv.file} class="btn btn-outline-light" type="application/pdf">
+        <Icon name="download" />
+        {copy.cv.cta}
+      </a>
+    </div>
+    <p class="m-0 flex items-center gap-2 font-mono text-[14px]">
+      <a href={mailtoUrl(copy.email.subject)} class="link inline-flex min-h-9 items-center [text-decoration-color:var(--color-dark-line)]">{SITE.email}</a>
+      <CopyEmail locale={locale} />
+    </p>
+    <ul class="m-0 flex list-none flex-wrap justify-center gap-x-6 gap-y-2 p-0 font-mono text-[13.5px] text-dark-muted">
+      {
+        social.map((item) => (
+          <li>
+            <ExternalLink href={item.href} locale={locale} class="inline-flex min-h-9 items-center gap-2 transition-colors hover:text-white">
+              <Icon name={item.icon} size={16} />
+              {item.label}
+            </ExternalLink>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

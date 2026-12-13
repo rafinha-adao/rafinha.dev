@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Experience from '@/components/Experience.astro';
+import Projects from '@/components/Projects.astro';
+import Aside from '@/components/Aside.astro';
+import Contact from '@/components/Contact.astro';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, type Locale } from '@/config/i18n';
+import { getProfile } from '@/lib/profile';
+import { pageGraph } from '@/lib/schema';
+
+export const getStaticPaths = (() =>
+  LOCALE_CODES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const profile = await getProfile(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={profile.seo.title}
+  description={profile.seo.description}
+  path={LOCALES[locale].path}
+  jsonLd={pageGraph(locale, profile)}
+  alternates
+>
+  <Hero locale={locale} hero={profile.hero} />
+  <div
+    class="cv-grid container-page grid gap-16 pb-24 [grid-template-areas:'exp'_'proj'_'aside'] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-x-20 lg:[grid-template-areas:'exp_aside'_'proj_proj']"
+  >
+    <Experience locale={locale} experience={profile.experience} />
+    <Projects locale={locale} projects={profile.projects} />
+    <Aside locale={locale} stack={profile.stack} education={profile.education} languages={profile.languages} />
+  </div>
+  <Contact locale={locale} contact={profile.contact} />
+</BaseLayout>

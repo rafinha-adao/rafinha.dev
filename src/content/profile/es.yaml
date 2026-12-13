@@ -1,0 +1,141 @@
+seo:
+  title: Rafael de Oliveira Adão · Desarrollador Full Stack
+  description: Desarrollador full stack con Next.js, React, TypeScript, Node.js, Supabase, AWS e IA. Creador de NoShorts y de criarmeu.site. Experiencia, proyectos y contacto.
+
+hero:
+  role: Desarrollador Full Stack
+  now: Hoy en [Chat Jurídico](https://chatjuridico.com.br), construyendo IA y automatizaciones para despachos de abogados de Brasil.
+  tagline: Desarrollador al que le gusta transformar ideas en productos reales, del front-end al back-end. Busco claridad, simplicidad y buenas prácticas en el código, con atención al diseño y a la experiencia de quien lo usa.
+  highlights: [TypeScript, React, Next.js, Node.js, Supabase, AWS, IA]
+  facts:
+    - { label: Base, value: "Limeira, Brasil · remoto" }
+    - { label: En el área, value: "desde 2020" }
+    - { label: Enfoque, value: "Producto, IA y automatizaciones" }
+    - { label: Inglés, value: "intermedio/avanzado" }
+
+experience:
+  title: Experiencia
+  items:
+    - role: Desarrollador Full Stack
+      company: Chat Jurídico
+      url: https://chatjuridico.com.br
+      start: 2026-01
+      context: Plataforma de IA y CRM de WhatsApp para cientos de despachos de abogados
+      bullets:
+        - Desarrollo full stack de la plataforma con Next.js, TypeScript, Supabase y AWS, de la base de datos a la interfaz, con atención constante a UX/UI.
+        - Construyo el motor de automatizaciones de la plataforma, del back-end al editor visual de flujos con el que los despachos crean sus propias atenciones sin escribir código.
+        - Creé desde cero [escritorio.ai](https://escritorio.ai), un constructor de sitios web para abogados con editor por bloques y SEO local.
+        - Integraciones con las APIs de Meta (WhatsApp y Conversiones) y funciones de IA de la plataforma, como el conector para Claude vía MCP.
+    - role: Desarrollador Web
+      company: BluePex Cybersecurity
+      url: https://bluepex.com.br
+      start: 2023-11
+      end: 2025-08
+      context: Ciberseguridad para empresas en Brasil, Estados Unidos y Portugal
+      bullets:
+        - Desarrollé el [BluePex Cybersecurity Assessment](https://bluepex.com.br/assessment), herramienta pública que evalúa la madurez en ciberseguridad de la empresa mediante un cuestionario y genera un informe final.
+        - Desarrollo y mantenimiento de sistemas e interfaces web de los productos de la empresa.
+    - role: Desarrollador Web
+      company: Agência Madison
+      start: 2023-03
+      end: 2023-11
+      bullets:
+        - Creación de sitios institucionales, landing pages y tiendas con WordPress, PHP, SCSS y JavaScript, con foco en SEO técnico y rendimiento.
+    - role: Pasante de Desarrollo Web
+      company: Agência Álamo
+      start: 2022-05
+      end: 2022-10
+      bullets:
+        - Desarrollo de páginas y componentes con HTML, CSS, JavaScript y WordPress, participando del ciclo completo de entrega al cliente.
+    - role: Pasante de Soporte
+      company: Gplus Sistemas
+      start: 2021-06
+      end: 2021-09
+      bullets:
+        - Soporte técnico a usuarios de software de gestión, con diagnóstico de problemas y documentación de soluciones.
+    - role: Pasante de Informática
+      company: Colégio Bilíngue Da Vinci
+      start: 2020-08
+      end: 2021-05
+      bullets:
+        - Mantenimiento de computadoras e impresoras, y soporte a profesores y alumnos en el uso de herramientas digitales.
+
+projects:
+  title: Proyectos
+  items:
+    - id: noshorts
+      name: NoShorts
+      kind: Extensión de navegador
+      text: Elimina los Shorts y oculta los comentarios para un YouTube más limpio y enfocado. Miles de usuarios y calificación máxima en la Chrome Web Store. Funciona en Chrome, Edge, Brave y Firefox.
+      short: Elimina los Shorts y oculta los comentarios de YouTube. Miles de usuarios y calificación máxima.
+      image: ../../assets/projects/noshorts.jpg
+      imageAlt: Página de inicio del sitio de NoShorts, con el título Recupere seu YouTube y el botón para añadir a Chrome
+      links:
+        - { label: noshorts.app, url: https://noshorts.app }
+        - { label: Chrome Web Store, url: https://chromewebstore.google.com/detail/monheoikeapmbjahfokmjedokciedkke }
+        - { label: Firefox, url: https://addons.mozilla.org/firefox/addon/noshorts-ext/ }
+    - id: sete-pecas
+      name: Sete Peças
+      kind: Libro (en portugués)
+      text: Mi libro sobre cómo crear extensiones para navegadores, desde cero hasta la tienda, por el mismo camino que llevó a NoShorts a miles de usuarios. El código de cada extensión está en GitHub.
+      short: Mi libro sobre cómo crear extensiones para navegadores, desde cero hasta la tienda (en portugués).
+      image: ../../assets/projects/sete-pecas.png
+      imageAlt: Portada del libro Sete Peças, Extensões para navegadores, con una tortuga hecha de piezas de tangram de colores
+      links:
+        - { label: Conocer el libro, url: https://noshorts.app/ebook }
+        - { label: Código en GitHub, url: https://github.com/rafinha-adao/sete-pecas }
+    - id: criarmeu-site
+      name: criarmeu.site
+      kind: Mi empresa de sitios web
+      text: Sitios web a medida para empresas y profesionales de Brasil, con diseño exclusivo, rápidos, listos para Google y con contacto directo por WhatsApp. Hechos con Astro, como este.
+      short: Mi empresa de sitios web a medida para empresas y profesionales de Brasil.
+      image: ../../assets/projects/criarmeu-site.jpg
+      imageAlt: Página de inicio del sitio de criarmeu.site, con un título sobre sitios que hacen que un negocio sea fácil de encontrar y contratar
+      links:
+        - { label: criarmeu.site, url: https://criarmeu.site }
+  work:
+    title: En el trabajo
+    lead: Productos de las empresas en las que trabajo o trabajé. Son de esas empresas; aquí cuento mi parte.
+    items:
+      - name: escritorio.ai
+        owner: Producto de Chat Jurídico
+        url: https://escritorio.ai
+        text: Constructor de sitios web para abogados, con editor por bloques y SEO local. Lo creé desde cero en el equipo de Chat Jurídico.
+      - name: Cybersecurity Assessment
+        owner: Herramienta de BluePex Cybersecurity
+        url: https://bluepex.com.br/assessment
+        text: Evalúa la madurez en ciberseguridad de una empresa mediante un cuestionario y genera un informe final. La desarrollé en BluePex.
+
+stack:
+  title: Stack
+  groups:
+    - label: front-end/
+      main: [TypeScript, React, Next.js, Tailwind]
+      more: [JavaScript, Astro, HTML, CSS/SCSS]
+    - label: back-end y datos/
+      main: [Node.js, PostgreSQL / Supabase]
+      more: [Python, PHP, MySQL]
+    - label: ia y cloud/
+      main: [Claude API, AWS]
+      more: [MCP, Agentes y automatizaciones]
+    - label: herramientas/
+      main: []
+      more: [Git, Figma, WordPress]
+
+education:
+  title: Formación
+  items:
+    - { course: Técnico en Informática + Secundaria, school: COTIL / UNICAMP, start: 2020-02, end: 2022-12 }
+    - { course: Análisis y Desarrollo de Sistemas, school: UniCesumar, start: '2023', end: '2024' }
+    - { course: Curso de Inglés, school: CNA Idiomas, start: 2025-07, end: 2025-12 }
+
+languages:
+  title: Idiomas
+  items:
+    - { name: Portugués, level: nativo }
+    - { name: Inglés, level: intermedio/avanzado }
+    - { name: Español, level: básico }
+
+contact:
+  title: ¿Hablamos?
+  text: La forma más rápida de contactarme es por correo. También respondo en LinkedIn y WhatsApp.
