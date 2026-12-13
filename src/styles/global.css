@@ -230,8 +230,8 @@
     width: 210mm;
     min-height: 0;
     font-size: 9.2pt;
-    line-height: 1.45;
-    padding: 10mm 0 0;
+    line-height: 1.4;
+    padding: 9mm 0 0;
   }
 
   .container-page {
@@ -242,7 +242,7 @@
   .cv-hero {
     padding-top: 0;
     padding-bottom: 0;
-    margin-bottom: 5mm;
+    margin-bottom: 4.5mm;
   }
 
   .cv-prompt {
@@ -308,7 +308,7 @@
   .section-title {
     font-size: 8pt;
     padding-bottom: 1.5mm;
-    margin-bottom: 3.5mm;
+    margin-bottom: 3mm;
   }
 
   .cv-aside > section + section {
@@ -316,11 +316,11 @@
   }
 
   .cv-grid > .cv-projects {
-    margin-top: 5mm;
+    margin-top: 4.5mm;
   }
 
   .cv-job + .cv-job {
-    margin-top: 4.2mm;
+    margin-top: 3.5mm;
   }
 
   .cv-job {
@@ -341,7 +341,7 @@
   }
 
   .cv-job .dash-list {
-    margin-top: 1.5mm;
+    margin-top: 1.2mm;
   }
 
   .dash-list > li {
@@ -349,7 +349,7 @@
   }
 
   .dash-list > li + li {
-    margin-top: 1mm;
+    margin-top: 0.7mm;
   }
 
   .dash-list > li::before {
@@ -394,11 +394,11 @@
 
   .cv-aside .cv-items {
     font-size: 9pt;
-    line-height: 1.6;
+    line-height: 1.5;
   }
 
   .cv-aside .cv-group + .cv-group {
-    margin-top: 3.5mm;
+    margin-top: 3mm;
   }
 
   .cv-aside .cv-edu + .cv-edu {
