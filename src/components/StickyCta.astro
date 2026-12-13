@@ -1,0 +1,50 @@
+---
+import Icon from '@/components/Icon.astro';
+import { COPY, LOCALES, type Locale } from '@/config/i18n';
+import { mailtoUrl } from '@/config/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = COPY[locale];
+const cv = LOCALES[locale].cv;
+---
+
+<aside
+  aria-label={copy.stickyLabel}
+  data-sticky-cta
+  data-hidden
+  inert
+  class="fixed inset-x-0 bottom-0 z-40 flex gap-2.5 border-t border-line bg-white pt-3 pr-[max(16px,env(safe-area-inset-right))] pb-[max(12px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))] transition-[translate,opacity] duration-300 data-[hidden]:pointer-events-none data-[hidden]:translate-y-[calc(100%+40px)] data-[hidden]:opacity-0 md:inset-x-auto md:right-6 md:bottom-6 md:border-0 md:bg-transparent md:p-0 print:hidden"
+>
+  <a href={mailtoUrl(copy.email.subject)} class="btn btn-solid flex-1 md:flex-none md:shadow-[0_8px_24px_rgb(0_0_0/0.18)]">
+    <Icon name="mail" />
+    {copy.email.cta}
+  </a>
+  <a href={cv.path} download={cv.file} type="application/pdf" class="btn btn-outline bg-white px-3.5 md:shadow-[0_8px_24px_rgb(0_0_0/0.12)]" aria-label={copy.cv.cta} title={copy.cv.cta}>
+    <Icon name="download" />
+  </a>
+</aside>
+
+<script is:inline>
+  (function () {
+    var bar = document.querySelector('[data-sticky-cta]');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    var visible = [];
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var i = visible.indexOf(entry.target);
+        if (entry.isIntersecting && i < 0) visible.push(entry.target);
+        if (!entry.isIntersecting && i >= 0) visible.splice(i, 1);
+      });
+      var hide = visible.length > 0;
+      bar.toggleAttribute('data-hidden', hide);
+      bar.toggleAttribute('inert', hide);
+    });
+    document.querySelectorAll('[data-hero-cta], [data-contact], footer').forEach(function (el) {
+      observer.observe(el);
+    });
+  })();
+</script>

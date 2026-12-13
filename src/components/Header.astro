@@ -1,0 +1,47 @@
+---
+import Logo from '@/components/Logo.astro';
+import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
+import { COPY, LOCALES, type Locale } from '@/config/i18n';
+import { SECTION_IDS } from '@/config/sections';
+
+interface Props {
+  locale: Locale;
+  sections?: boolean;
+}
+
+const { locale, sections = true } = Astro.props;
+const copy = COPY[locale];
+const ids = SECTION_IDS[locale];
+const links = [
+  { id: ids.experience, label: copy.nav.experience },
+  { id: ids.projects, label: copy.nav.projects },
+  { id: ids.contact, label: copy.nav.contact },
+];
+---
+
+<header class="border-b border-line print:hidden">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href={LOCALES[locale].path} class="-m-1.5 flex items-center gap-2.5 p-1.5" aria-label={copy.homeLink}>
+      <Logo class="h-6 w-auto" />
+      <span class="font-mono text-[15px] font-bold tracking-tight" aria-hidden="true">rafinha.dev</span>
+    </a>
+    <div class="flex items-center gap-7">
+      {
+        sections && (
+          <nav aria-label={copy.nav.label} class="hidden md:block">
+            <ul class="m-0 flex list-none gap-7 p-0 text-[15px]">
+              {links.map((link) => (
+                <li>
+                  <a href={`#${link.id}`} class="link py-2 [text-decoration-color:transparent]">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <LanguageSwitcher locale={locale} />
+    </div>
+  </div>
+</header>

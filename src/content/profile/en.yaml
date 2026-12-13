@@ -1,0 +1,141 @@
+seo:
+  title: Rafael de Oliveira Adão · Full Stack Developer
+  description: Full stack developer working with Next.js, React, TypeScript, Node.js, Supabase, AWS and AI. Creator of NoShorts and criarmeu.site. Experience, projects and contact.
+
+hero:
+  role: Full Stack Developer
+  now: Currently at [Chat Jurídico](https://chatjuridico.com.br), building AI and automation for Brazilian law firms.
+  tagline: Developer who loves turning ideas into real products, from front-end to back-end. I value clarity, simplicity and good practices in code, with attention to design and user experience.
+  highlights: [TypeScript, React, Next.js, Node.js, Supabase, AWS, AI]
+  facts:
+    - { label: Based in, value: "Limeira, Brazil · remote" }
+    - { label: In tech, value: "since 2020" }
+    - { label: Focus, value: "Product, AI and automation" }
+    - { label: English, value: "upper intermediate" }
+
+experience:
+  title: Experience
+  items:
+    - role: Full Stack Developer
+      company: Chat Jurídico
+      url: https://chatjuridico.com.br
+      start: 2026-01
+      context: AI platform and WhatsApp CRM used by hundreds of Brazilian law firms
+      bullets:
+        - Full stack development of the platform with Next.js, TypeScript, Supabase and AWS, from database to interface, with constant attention to UX/UI.
+        - I build the platform's automation engine, from the back-end to the visual flow editor that lets firms create their own workflows without writing code.
+        - Built [escritorio.ai](https://escritorio.ai) from scratch, a website builder for lawyers with a block-based editor and local SEO.
+        - Integrations with Meta APIs (WhatsApp and Conversions) and the platform's AI features, such as the Claude connector via MCP.
+    - role: Web Developer
+      company: BluePex Cybersecurity
+      url: https://bluepex.com.br
+      start: 2023-11
+      end: 2025-08
+      context: Cybersecurity for companies in Brazil, the US and Portugal
+      bullets:
+        - Developed the [BluePex Cybersecurity Assessment](https://bluepex.com.br/assessment), a public tool that evaluates a company's cybersecurity maturity through a questionnaire and generates a final report.
+        - Built and maintained web systems and interfaces for the company's products.
+    - role: Web Developer
+      company: Agência Madison
+      start: 2023-03
+      end: 2023-11
+      bullets:
+        - Built institutional websites, landing pages and online stores with WordPress, PHP, SCSS and JavaScript, focused on technical SEO and performance.
+    - role: Web Development Intern
+      company: Agência Álamo
+      start: 2022-05
+      end: 2022-10
+      bullets:
+        - Developed pages and components with HTML, CSS, JavaScript and WordPress, taking part in the full client delivery cycle.
+    - role: Support Intern
+      company: Gplus Sistemas
+      start: 2021-06
+      end: 2021-09
+      bullets:
+        - Technical support for management software users, diagnosing issues and documenting solutions.
+    - role: IT Intern
+      company: Colégio Bilíngue Da Vinci
+      start: 2020-08
+      end: 2021-05
+      bullets:
+        - Maintained computers and printers, and supported teachers and students in using digital tools.
+
+projects:
+  title: Projects
+  items:
+    - id: noshorts
+      name: NoShorts
+      kind: Browser extension
+      text: Removes Shorts and hides comments for a cleaner, more focused YouTube. Thousands of users and a top rating on the Chrome Web Store. Works on Chrome, Edge, Brave and Firefox.
+      short: Removes Shorts and hides comments on YouTube. Thousands of users and a top rating on the Chrome Web Store.
+      image: ../../assets/projects/noshorts.jpg
+      imageAlt: Home page of the NoShorts website, with the headline Recupere seu YouTube and the Add to Chrome button
+      links:
+        - { label: noshorts.app, url: https://noshorts.app }
+        - { label: Chrome Web Store, url: https://chromewebstore.google.com/detail/monheoikeapmbjahfokmjedokciedkke }
+        - { label: Firefox, url: https://addons.mozilla.org/firefox/addon/noshorts-ext/ }
+    - id: sete-pecas
+      name: Sete Peças
+      kind: Book (in Portuguese)
+      text: My book on building browser extensions, from scratch to the store, following the same path that took NoShorts to thousands of users. The code for every extension is on GitHub.
+      short: My book on building browser extensions, from scratch to the store (in Portuguese).
+      image: ../../assets/projects/sete-pecas.png
+      imageAlt: Cover of the book Sete Peças, Extensões para navegadores, with a turtle made of colorful tangram pieces
+      links:
+        - { label: About the book, url: https://noshorts.app/ebook }
+        - { label: Code on GitHub, url: https://github.com/rafinha-adao/sete-pecas }
+    - id: criarmeu-site
+      name: criarmeu.site
+      kind: My web studio
+      text: Custom websites for Brazilian businesses and professionals, with a unique design, fast, ready for Google and with direct contact through WhatsApp. Built with Astro, like this one.
+      short: My studio building custom websites for Brazilian businesses and professionals.
+      image: ../../assets/projects/criarmeu-site.jpg
+      imageAlt: Home page of the criarmeu.site website, with a headline about websites that make a business easy to find and hire
+      links:
+        - { label: criarmeu.site, url: https://criarmeu.site }
+  work:
+    title: At work
+    lead: Products of companies I work or worked for. They belong to those companies; here I describe my part.
+    items:
+      - name: escritorio.ai
+        owner: A Chat Jurídico product
+        url: https://escritorio.ai
+        text: Website builder for lawyers, with a block-based editor and local SEO. I built it from scratch on the Chat Jurídico team.
+      - name: Cybersecurity Assessment
+        owner: A BluePex Cybersecurity tool
+        url: https://bluepex.com.br/assessment
+        text: Evaluates a company's cybersecurity maturity through a questionnaire and generates a final report. I developed it at BluePex.
+
+stack:
+  title: Stack
+  groups:
+    - label: front-end/
+      main: [TypeScript, React, Next.js, Tailwind]
+      more: [JavaScript, Astro, HTML, CSS/SCSS]
+    - label: back-end & data/
+      main: [Node.js, PostgreSQL / Supabase]
+      more: [Python, PHP, MySQL]
+    - label: ai & cloud/
+      main: [Claude API, AWS]
+      more: [MCP, Agents and automation]
+    - label: tools/
+      main: []
+      more: [Git, Figma, WordPress]
+
+education:
+  title: Education
+  items:
+    - { course: IT Technician + High School, school: COTIL / UNICAMP, start: 2020-02, end: 2022-12 }
+    - { course: Systems Analysis and Development, school: UniCesumar, start: '2023', end: '2024' }
+    - { course: English Course, school: CNA Idiomas, start: 2025-07, end: 2025-12 }
+
+languages:
+  title: Languages
+  items:
+    - { name: Portuguese, level: native }
+    - { name: English, level: upper intermediate }
+    - { name: Spanish, level: basic }
+
+contact:
+  title: Let's talk?
+  text: Email is the fastest way to reach me. I also reply on LinkedIn and WhatsApp.

@@ -1,0 +1,49 @@
+---
+import '@/styles/global.css';
+import BaseHead, { type Props as SeoProps } from '@/components/BaseHead.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import StickyCta from '@/components/StickyCta.astro';
+import { COPY, LOCALES } from '@/config/i18n';
+
+type Props = SeoProps & { sections?: boolean };
+
+const { sections = true, ...seo } = Astro.props;
+const { locale } = seo;
+---
+
+<!doctype html>
+<html lang={LOCALES[locale].lang}>
+  <head>
+    <BaseHead {...seo} />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#conteudo" class="btn btn-solid fixed top-3 left-3 z-50 -translate-y-[200%] focus:translate-y-0 print:hidden">{COPY[locale].skipLink}</a>
+    <Header locale={locale} sections={sections} />
+    <main id="conteudo" tabindex="-1" class="flex flex-1 flex-col outline-none">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    {sections && <StickyCta locale={locale} />}
+    <p class="sr-only" role="status" data-copy-status></p>
+    <script is:inline>
+      (function () {
+        var status = document.querySelector('[data-copy-status]');
+        if (!navigator.clipboard) return;
+        document.querySelectorAll('[data-copy]').forEach(function (button) {
+          button.hidden = false;
+          button.addEventListener('click', function () {
+            navigator.clipboard.writeText(button.getAttribute('data-copy')).then(function () {
+              button.setAttribute('data-done', '');
+              if (status) status.textContent = button.getAttribute('data-copied');
+              setTimeout(function () {
+                button.removeAttribute('data-done');
+                if (status) status.textContent = '';
+              }, 2000);
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

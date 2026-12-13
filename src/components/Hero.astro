@@ -1,0 +1,107 @@
+---
+import CopyEmail from '@/components/CopyEmail.astro';
+import ExternalLink from '@/components/ExternalLink.astro';
+import Icon from '@/components/Icon.astro';
+import { COPY, LOCALES, type Locale } from '@/config/i18n';
+import { SITE, displayUrl, mailtoUrl, whatsappUrl } from '@/config/site';
+import { rich } from '@/lib/format';
+import type { Profile } from '@/lib/profile';
+
+interface Props {
+  locale: Locale;
+  hero: Profile['hero'];
+}
+
+const { locale, hero } = Astro.props;
+const copy = COPY[locale];
+const cv = LOCALES[locale].cv;
+const social = [
+  { href: SITE.social.github, icon: 'github', label: 'GitHub' },
+  { href: SITE.social.linkedin, icon: 'linkedin', label: 'LinkedIn' },
+  { href: whatsappUrl(copy.whatsapp.message), icon: 'whatsapp', label: copy.whatsapp.label },
+] as const;
+---
+
+<section class="cv-hero container-page pt-14 pb-14 sm:pt-20 sm:pb-20 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-x-20" aria-labelledby="nome">
+  <div class="lg:col-span-2">
+    <p class="cv-prompt m-0 mb-5 flex flex-wrap items-center gap-x-2 font-mono text-[13px] text-muted sm:text-sm" aria-hidden="true">
+      <span class="dots mr-1 inline-flex gap-1.5">
+        <i class="size-2.5 rounded-full bg-dot-red"></i>
+        <i class="size-2.5 rounded-full bg-dot-yellow"></i>
+        <i class="size-2.5 rounded-full bg-dot-green"></i>
+      </span>
+      <span>rafaeladao@dev ~ %</span>
+      <b class="font-bold text-ink">
+        <span class="print:hidden">open rafinha.dev</span><span class="hidden print:inline">{cv.command}</span>
+      </b>
+      <span class="cursor print:hidden"></span>
+    </p>
+
+    <h1 id="nome" class="cv-name m-0 font-display text-[clamp(40px,7.4vw,84px)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
+      {SITE.person.name}
+    </h1>
+    <p class="cv-role m-0 mt-3 font-display text-[clamp(19px,2.3vw,26px)] font-semibold">{hero.role}</p>
+  </div>
+
+  <div>
+    <p class="m-0 mt-5 max-w-[62ch] text-[17px] text-ink print:hidden" set:html={rich(hero.now, locale)} />
+    <p class="cv-tagline m-0 mt-3 max-w-[62ch] text-[17px] text-muted">{hero.tagline}</p>
+
+    <ul class="m-0 mt-6 flex list-none flex-wrap gap-2 p-0 font-mono text-[12.5px] print:hidden" aria-label="Stack">
+      {hero.highlights.map((item) => <li class="rounded-md border border-line px-2.5 py-1">{item}</li>)}
+    </ul>
+
+    <div class="mt-8 flex flex-wrap gap-3 max-[479px]:*:w-full print:hidden" data-hero-cta>
+      <a href={mailtoUrl(copy.email.subject)} class="btn btn-solid">
+        <Icon name="mail" />
+        {copy.email.cta}
+      </a>
+      <a href={cv.path} download={cv.file} class="btn btn-outline" type="application/pdf">
+        <Icon name="download" />
+        {copy.cv.cta}
+        <span class="font-mono text-xs opacity-70">PDF</span>
+      </a>
+  </div>
+
+  <ul class="m-0 mt-6 flex list-none flex-wrap items-center gap-x-6 gap-y-3 p-0 font-mono text-[13.5px] print:hidden">
+    <li class="flex items-center gap-2">
+      <a href={mailtoUrl(copy.email.subject)} class="link inline-flex min-h-9 items-center">{SITE.email}</a>
+      <CopyEmail locale={locale} />
+    </li>
+    {
+      social.map((item) => (
+        <li>
+          <ExternalLink href={item.href} locale={locale} class="link inline-flex min-h-9 items-center gap-2">
+            <Icon name={item.icon} size={16} />
+            {item.label}
+          </ExternalLink>
+        </li>
+      ))
+    }
+  </ul>
+
+  </div>
+
+  <dl class="m-0 mt-6 hidden self-start rounded-xl border border-line p-6 lg:block print:hidden">
+    {
+      hero.facts.map((fact) => (
+        <div class="[&+&]:mt-4 [&+&]:border-t [&+&]:border-line [&+&]:pt-4">
+          <dt class="font-mono text-[12.5px] text-muted">{fact.label}</dt>
+          <dd class="m-0 mt-0.5 font-medium">{fact.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="hidden print:block">
+    <p class="cv-contact m-0">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={`tel:${SITE.phone.e164}`}>{SITE.phone.display}</a>
+      <a href={SITE.url} target="_blank" rel="noopener">{displayUrl(SITE.url)}</a>
+    </p>
+    <p class="cv-contact m-0">
+      <a href={SITE.social.github} target="_blank" rel="noopener">{displayUrl(SITE.social.github)}</a>
+      <a href={SITE.social.linkedin} target="_blank" rel="noopener">{displayUrl(SITE.social.linkedin).replace('linkedin.com/', '')}</a>
+    </p>
+  </div>
+</section>

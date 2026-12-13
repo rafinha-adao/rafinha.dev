@@ -1,0 +1,46 @@
+{
+  "name": "rafinha.dev",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "npm run test:unit && npm run build && npm run test:build && npm run test:e2e",
+    "test:unit": "vitest run tests/unit",
+    "test:build": "vitest run tests/build",
+    "test:e2e": "playwright test",
+    "test:lighthouse": "node scripts/lighthouse.mjs",
+    "curriculo": "node scripts/curriculo.mjs",
+    "icons": "node scripts/icons.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "deploy": "npm run build && npm run curriculo && npm run test:build && npx wrangler@4 deploy"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.3.8",
+    "rolldown": "1.2.13",
+    "satori": "0.65.0",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.8.0",
+    "node-html-parser": "9.0.21",
+    "pdf-lib": "1.17.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.66.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets';
+import ExternalLink from '@/components/ExternalLink.astro';
+import Icon from '@/components/Icon.astro';
+import { COPY, type Locale } from '@/config/i18n';
+import { SECTION_IDS } from '@/config/sections';
+import type { Profile } from '@/lib/profile';
+
+interface Props {
+  locale: Locale;
+  projects: Profile['projects'];
+}
+
+const { locale, projects } = Astro.props;
+const id = SECTION_IDS[locale].projects;
+---
+
+<section id={id} aria-labelledby={`${id}-titulo`} class="cv-projects [grid-area:proj]">
+  <h2 id={`${id}-titulo`} class="section-title">{projects.title}</h2>
+  <ul class="cv-project-list m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3" aria-label={COPY[locale].projectsOwn}>
+    {
+      projects.items.map((project, i) => {
+        const portrait = project.image.height > project.image.width;
+        return (
+          <li class="cv-project flex flex-col overflow-hidden rounded-xl border border-line transition-colors hover:border-ink">
+            <div class="aspect-[16/10] overflow-hidden border-b border-line bg-surface print:hidden">
+              <Picture
+                src={project.image}
+                alt={project.imageAlt}
+                formats={['avif', 'webp']}
+                widths={portrait ? [240, 360, 480] : [400, 640, 960]}
+                sizes={portrait ? '200px' : '(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw'}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                class:list={['size-full', portrait ? 'object-contain py-4' : 'object-cover object-top']}
+              />
+            </div>
+            <div class="cv-project-body flex flex-1 flex-col p-5">
+              <h3 class="m-0 font-display text-xl font-semibold">{project.name}</h3>
+              <p class="cv-kind m-0 mt-0.5 font-mono text-[12.5px] text-muted">{project.kind}</p>
+              <p class="m-0 mt-3 text-[15px] leading-relaxed text-muted print:hidden">{project.text}</p>
+              <p class="cv-short m-0 hidden print:block">{project.short}</p>
+              <ul class="m-0 mt-auto flex list-none flex-wrap gap-x-5 gap-y-1 p-0 pt-4 font-mono text-[13px] print:hidden">
+                {project.links.map((link) => (
+                  <li>
+                    <ExternalLink href={link.url} locale={locale} class="link inline-flex min-h-8 items-center gap-1">
+                      {link.label}
+                      <Icon name="external" size={14} />
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <div class="mt-12 print:hidden">
+    <h3 class="m-0 font-display text-lg font-semibold">{projects.work.title}</h3>
+    <p class="m-0 mt-1 max-w-[70ch] text-[15px] text-muted">{projects.work.lead}</p>
+    <ul class="m-0 mt-5 grid list-none gap-4 p-0 sm:grid-cols-2">
+      {
+        projects.work.items.map((item) => (
+          <li class="rounded-xl bg-surface p-5" data-work-item>
+            <h4 class="m-0 font-display text-[17px] font-semibold">
+              <ExternalLink href={item.url} locale={locale} class="link inline-flex items-center gap-1">
+                {item.name}
+                <Icon name="external" size={14} />
+              </ExternalLink>
+            </h4>
+            <p class="m-0 mt-0.5 font-mono text-[12.5px] text-muted" data-owner>{item.owner}</p>
+            <p class="m-0 mt-2.5 text-[15px] leading-relaxed text-muted">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
