@@ -30,13 +30,19 @@ test.describe('layout', () => {
     await expect(page.locator('main a[href="/"]').first()).toBeVisible();
   });
 
-  test('the print stylesheet hides the screen-only parts and fits the CV on one page', async ({ page }) => {
-    await page.goto('/');
-    await page.emulateMedia({ media: 'print' });
-    await expect(page.locator('[data-sticky-cta]')).toBeHidden();
-    await expect(page.locator('header').first()).toBeHidden();
-    await expect(page.locator('[data-hero-cta]')).toBeHidden();
-    const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
-    expect((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length).toBe(1);
-  });
+  for (const path of ['/', '/en', '/es']) {
+    test(`the print stylesheet hides the screen-only parts and fits the CV on one page (${path})`, async ({ page }, testInfo) => {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await page.emulateMedia({ media: 'print' });
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('[data-sticky-cta]')).toBeHidden();
+      await expect(page.locator('header').first()).toBeHidden();
+      await expect(page.locator('[data-hero-cta]')).toBeHidden();
+      const height = await page.evaluate(() => Math.round(document.body.getBoundingClientRect().height));
+      const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
+      const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+      if (pages !== 1) await testInfo.attach('curriculo-impresso.pdf', { body: pdf, contentType: 'application/pdf' });
+      expect(pages, `body has ${height}px of the 1123px A4 page`).toBe(1);
+    });
+  }
 });
